@@ -105,7 +105,7 @@ app.get("/api/v1/status", (_req, res) => {
     success: true,
     data: {
       generatedAt: new Date().toISOString(),
-      note: "Status dihitung dari health check terakhir. Saat service tidur (Render Free), health check ikut berhenti — lihat kolom lastChecked.",
+      note: "Status dihitung dari health check terakhir. Di Vercel serverless, tiap invocation bisa memakai instance baru sehingga cache/status in-memory tidak persisten — lihat kolom lastChecked.",
       providers: statusSnapshot(),
     },
   });
