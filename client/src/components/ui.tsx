@@ -79,7 +79,7 @@ export function ColdStartNotice() {
   return (
     <div className="notice" role="status">
       <p>
-        Server sedang bangun (cold start Render Free, sekitar 30-60 detik). Permintaanmu tetap diproses,
+        Server sedang bangun (cold start, beberapa detik). Permintaanmu tetap diproses,
         mohon tunggu sebentar.
       </p>
     </div>
