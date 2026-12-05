@@ -1,0 +1,915 @@
+[
+  {
+    "baseUrl": "https://ytdlpyton.nvlgroup.my.id",
+    "cacheTtlSec": 300,
+    "category": "Downloader",
+    "dailyBudget": null,
+    "description": "Platform REST API Indonesia untuk download YouTube/Spotify/TikTok, chat AI, dan berbagai tools.",
+    "docsUrl": "https://ytdlpyton.nvlgroup.my.id/docs",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cek status server tanpa API key",
+          "url": "/api/v1/ytdlpyton/system/health"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/system/health",
+        "responseNote": "JSON status server + uptime + CPU/memori; satu-satunya endpoint yang bisa diakses tanpa API key (teruji 200).",
+        "summary": "Status kesehatan server, uptime, dan penggunaan resource",
+        "verifiedStatus": 200,
+        "keyRequired": false
+      },
+      {
+        "example": {
+          "description": "Cari video YouTube dengan kata kunci coldplay",
+          "url": "/api/v1/ytdlpyton/search/?query=coldplay"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci pencarian YouTube",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/search/",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401 'Akses Ditolak'.",
+        "summary": "Cari video YouTube beserta thumbnail",
+        "verifiedStatus": 401
+      },
+      {
+        "example": {
+          "description": "Ambil info video YouTube",
+          "url": "/api/v1/ytdlpyton/info/?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "URL video atau playlist YouTube",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah maksimal video yang diambil (maks 50)",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/info/",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401.",
+        "summary": "Info lengkap video atau playlist YouTube",
+        "verifiedStatus": 401
+      },
+      {
+        "example": {
+          "description": "Download MP3 dari video YouTube",
+          "url": "/api/v1/ytdlpyton/download/ytmp3?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "URL video YouTube",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Bitrate audio, contoh 128",
+            "in": "query",
+            "name": "bitrate",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/download/ytmp3",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401.",
+        "summary": "Download audio MP3 dari video YouTube",
+        "verifiedStatus": 401
+      },
+      {
+        "example": {
+          "description": "Cari lagu coldplay di Spotify",
+          "url": "/api/v1/ytdlpyton/spotify/search?query=coldplay"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci pencarian lagu",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hasil",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/spotify/search",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401.",
+        "summary": "Cari lagu di Spotify tanpa login",
+        "verifiedStatus": 401
+      },
+      {
+        "example": {
+          "description": "Ambil transkrip video YouTube",
+          "url": "/api/v1/ytdlpyton/youtube/transcript?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ&lang=id"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "URL video YouTube",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Kode bahasa subtitle, contoh id",
+            "in": "query",
+            "name": "lang",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/youtube/transcript",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401.",
+        "summary": "Transkrip (subtitle) video YouTube dengan timestamp",
+        "verifiedStatus": 401
+      },
+      {
+        "example": {
+          "description": "Buat QR code dari teks hello",
+          "url": "/api/v1/ytdlpyton/tools/qr?text=hello"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Teks atau URL yang diubah menjadi QR code",
+            "in": "query",
+            "name": "text",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Ukuran gambar QR code",
+            "in": "query",
+            "name": "size",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/tools/qr",
+        "responseNote": "Membutuhkan header X-API-Key; tanpa key balas 401.",
+        "summary": "Buat QR code dari teks atau URL",
+        "verifiedStatus": 401
+      }
+    ],
+    "id": "ytdlpyton",
+    "keyEnv": "YTDLPYTON_API_KEY",
+    "keyRequired": true,
+    "name": "Nauval API (ytdlpyton)",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null,
+    "keyAttach": {
+      "type": "header",
+      "name": "x-api-key"
+    }
+  },
+  {
+    "baseUrl": "https://api.flvto.online",
+    "cacheTtlSec": 300,
+    "category": "Downloader",
+    "dailyBudget": null,
+    "description": "Konverter YouTube ke MP3/MP4 (Tube Media Converter).",
+    "docsUrl": "https://api.flvto.online/docs/",
+    "endpoints": [],
+    "id": "flvto",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Flvto (Tube Media Converter)",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Domain terparkir: root dan /api balas 403; halaman /docs hanya manual instalasi software self-hosted (Tube Media Converter) yang API-nya nonaktif secara default, tanpa path endpoint publik yang bisa diverifikasi."
+  },
+  {
+    "baseUrl": "https://fgsi1-restapi.hf.space",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "REST API dan generator stiker/video BRAT di Hugging Face Spaces.",
+    "docsUrl": "https://huggingface.co/spaces/fgsi1/restapi",
+    "endpoints": [],
+    "id": "fgsi1",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Fgsi1 REST API & Brat",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Kedua Hugging Face Space berstatus PAUSED (semua path balas halaman HF 206); app.py restapi hanya server placeholder 'Hello World' dan source brat bersifat privat (clone via secret), sehingga tidak ada endpoint yang bisa diverifikasi hidup."
+  },
+  {
+    "baseUrl": "https://ochinpo-helper.hf.space",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "Helper API: stiker BRAT, gambar kode Carbon, download MediaFire dan YouTube, serta konversi file.",
+    "docsUrl": "https://huggingface.co/spaces/ochinpo/helper",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cek status server helper",
+          "url": "/api/v1/ochinpo/"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/",
+        "responseNote": "JSON berisi message, uptime, dan status resource (teruji 200).",
+        "summary": "Status server, uptime, dan penggunaan memori/disk",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Buat stiker BRAT dengan teks halo",
+          "url": "/api/v1/ochinpo/brat?text=halo&json=true"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Teks stiker BRAT",
+            "in": "query",
+            "name": "text",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Bila true, balas JSON berisi URL file hasil",
+            "in": "query",
+            "name": "json",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "path": "/brat",
+        "responseNote": "Teruji 200: balas {success:true, result:'https://ochinpo-helper.hf.space/file/....jpg'}. Tanpa text balas 400.",
+        "summary": "Buat gambar stiker teks BRAT",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Buat gambar Carbon dari kode JavaScript",
+          "url": "/api/v1/ochinpo/carbon?code=console.log(1)"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kode sumber yang dijadikan gambar",
+            "in": "query",
+            "name": "code",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/carbon",
+        "responseNote": "Rute terverifikasi ada (source index.js); uji live balas 500 karena upstream Carbonara error.",
+        "summary": "Buat gambar code snippet ala Carbon",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Ambil info dan link download file MediaFire",
+          "url": "/api/v1/ochinpo/mediafire?url=https://www.mediafire.com/file/abc123/contoh.zip/file"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "URL file MediaFire",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/mediafire",
+        "responseNote": "Rute terverifikasi ada; uji dengan URL non-MediaFire balas 400 'Invalid url'.",
+        "summary": "Info dan link download file MediaFire",
+        "verifiedStatus": 400
+      },
+      {
+        "example": {
+          "description": "Cari video YouTube coldplay",
+          "url": "/api/v1/ochinpo/yt/search?query=coldplay"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci pencarian video",
+            "in": "query",
+            "name": "query",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/yt/search",
+        "responseNote": "Rute terverifikasi ada; uji live balas 500 karena upstream YouTube 403.",
+        "summary": "Cari video YouTube",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Download audio video YouTube",
+          "url": "/api/v1/ochinpo/yt/dl?url=https://www.youtube.com/watch?v=dQw4w9WgXcQ&type=audio"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "URL video YouTube",
+            "in": "query",
+            "name": "url",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "audio atau video (default audio)",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kualitas: 128 untuk audio, 720 untuk video",
+            "in": "query",
+            "name": "quality",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/yt/dl",
+        "responseNote": "Rute terverifikasi ada; uji tanpa url balas 400 'Required parameter url'.",
+        "summary": "Download audio atau video YouTube",
+        "verifiedStatus": 400
+      }
+    ],
+    "id": "ochinpo",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Ochinpo Helper",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://scnario-gemini.hf.space",
+    "cacheTtlSec": 300,
+    "category": "AI",
+    "dailyBudget": null,
+    "description": "Chat AI multi-model (Gemini, DeepSeek, Qwen, Mistral) berbasis sesi plus pencarian dan pemutaran lagu Spotify.",
+    "docsUrl": "https://huggingface.co/spaces/scnario/gemini",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Lihat daftar model AI dan status server",
+          "url": "/api/v1/scnario/"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/",
+        "responseNote": "Space berstatus PAUSED saat pengecekan (5 Des 2026); semua path balas halaman Hugging Face (206). Rute diverifikasi dari source code publik server.js.",
+        "summary": "Daftar model AI yang tersedia dan uptime server",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Tanya halo ke Gemini 1.5 Pro",
+          "url": "/api/v1/scnario/google/gemini-1.5-pro?question=halo&sessionId=test123"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Pertanyaan untuk Gemini",
+            "in": "query",
+            "name": "question",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID sesi untuk menyimpan riwayat chat",
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/google/gemini-1.5-pro",
+        "responseNote": "Space PAUSED (206, halaman HF); rute diverifikasi dari source code publik server.js. Catatan: path /gemini yang tercantum di tugas tidak ada di source — path benarnya /google/gemini-1.5-pro.",
+        "summary": "Chat dengan Gemini 1.5 Pro (riwayat per sessionId)",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Tanya halo ke Gemma 7B",
+          "url": "/api/v1/scnario/google/gemma-7b-it?question=halo&sessionId=test123"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Pertanyaan untuk Gemma",
+            "in": "query",
+            "name": "question",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID sesi untuk menyimpan riwayat chat",
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/google/gemma-7b-it",
+        "responseNote": "Space PAUSED (206, halaman HF); rute diverifikasi dari source code publik server.js.",
+        "summary": "Chat dengan Gemma 7B Instruct (riwayat per sessionId)",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Tanya halo ke DeepSeek R1",
+          "url": "/api/v1/scnario/deepseek-ai/deepseek-r1-distill-qwen-32b?question=halo&sessionId=test123"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Pertanyaan untuk DeepSeek",
+            "in": "query",
+            "name": "question",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID sesi untuk menyimpan riwayat chat",
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/deepseek-ai/deepseek-r1-distill-qwen-32b",
+        "responseNote": "Space PAUSED (206, halaman HF); rute diverifikasi dari source code publik server.js.",
+        "summary": "Chat dengan DeepSeek R1 Distill Qwen 32B (termasuk reasoning)",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Tanya halo ke Qwen 7B",
+          "url": "/api/v1/scnario/qwen/qwen1.5-7b-chat-awq?question=halo&sessionId=test123"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Pertanyaan untuk Qwen",
+            "in": "query",
+            "name": "question",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID sesi untuk menyimpan riwayat chat",
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/qwen/qwen1.5-7b-chat-awq",
+        "responseNote": "Space PAUSED (206, halaman HF); rute diverifikasi dari source code publik server.js.",
+        "summary": "Chat dengan Qwen 1.5 7B Chat (riwayat per sessionId)",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Tanya halo ke Mistral 7B",
+          "url": "/api/v1/scnario/mistral/mistral-7b-instruct-v0.2?question=halo&sessionId=test123"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Pertanyaan untuk Mistral",
+            "in": "query",
+            "name": "question",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID sesi untuk menyimpan riwayat chat",
+            "in": "query",
+            "name": "sessionId",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/mistral/mistral-7b-instruct-v0.2",
+        "responseNote": "Space PAUSED (206, halaman HF); rute diverifikasi dari source code publik server.js.",
+        "summary": "Chat dengan Mistral 7B Instruct v0.2 (riwayat per sessionId)",
+        "verifiedStatus": 206
+      }
+    ],
+    "id": "scnario",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Scnario Gemini & Spotify",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://medanpedia.co.id/",
+    "cacheTtlSec": 300,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "Panel SMM Indonesia untuk layanan sosial media.",
+    "docsUrl": "https://medanpedia.co.id/",
+    "endpoints": [],
+    "id": "medanpedia",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "MedanPedia",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Situs SMM panel; tidak ada tautan atau dokumentasi API di homepage, dan /api serta /api/v2 (GET maupun POST) balas 404."
+  },
+  {
+    "baseUrl": "https://caliph.dev/",
+    "cacheTtlSec": 300,
+    "category": "Lainnya",
+    "dailyBudget": null,
+    "description": "Situs portofolio pribadi Caliph Atibrata, developer backend.",
+    "docsUrl": "https://caliph.dev/",
+    "endpoints": [],
+    "id": "caliph",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Caliph Dev",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Situs portofolio pribadi, bukan API: tidak ada endpoint maupun halaman docs (/docs, /api, /api/docs, /openapi.json semuanya 404)."
+  },
+  {
+    "baseUrl": "https://api-ab-tech.zone.id/",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "Dashboard API AB Tech: downloader, AI, dan pencarian.",
+    "docsUrl": "https://www.api-ab-tech.zone.id/",
+    "endpoints": [],
+    "id": "abtech",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "AB Tech API",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Dashboard statis tanpa path API di domainnya sendiri (/api-details/2 balas 404); daftar fiturnya hanya tautan ke banyak subdomain Cloudflare Workers (ab-ytdl, ab-tiktokdl, ab-chatgpt4o, dst.), dan worker yang diuji balas HTTP 500 ('Nonce not found'), sehingga tidak ada endpoint yang bisa dipetakan ke satu baseUrl."
+  },
+  {
+    "baseUrl": "https://api.crafters.biz.id",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "API Crafters (tidak aktif).",
+    "docsUrl": "https://api.crafters.biz.id",
+    "endpoints": [],
+    "id": "crafters",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Crafters API",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Domain tidak aktif: HTTPS tanpa respons (empty reply), HTTP dialihkan ke halaman 'domain dijual' di pulaudomain."
+  },
+  {
+    "baseUrl": "https://www.api.im-rerezz.xyz/",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "API Im-Rerezz (tidak aktif).",
+    "docsUrl": "https://www.api.im-rerezz.xyz/",
+    "endpoints": [],
+    "id": "imrerezz",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Im-Rerezz API",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Domain terparkir: semua path dialihkan ke /lander (halaman GoDaddy for-sale), HTTPS tanpa respons; /docs, /api, /openapi.json, /redoc, /swagger semuanya hanya halaman lander."
+  },
+  {
+    "baseUrl": "https://cdn.statically.io",
+    "cacheTtlSec": 3600,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "CDN gratis untuk menyajikan file dari repositori Git (GitHub, GitLab, Bitbucket, Gist) dan paket npm.",
+    "docsUrl": "https://statically.io/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Ambil jquery.min.js dari GitHub via CDN",
+          "url": "/api/v1/statically/gh/jquery/jquery@3.7.1/dist/jquery.min.js"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama pengguna GitHub",
+            "in": "path",
+            "name": "user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Nama repositori",
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Tag, branch, atau commit",
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Path file di dalam repositori",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/gh/:user/:repo@:tag/:file",
+        "responseNote": "CDN balas 200 + Content-Type application/javascript; isi file tidak sempat terunduh penuh dari VM ini karena transfer body stall di egress proxy.",
+        "summary": "Sajikan file dari repositori GitHub via CDN",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Ambil README.md dari GitLab via CDN",
+          "url": "/api/v1/statically/gl/gitlab-org/gitlab@15.0.0/README.md"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama pengguna GitLab",
+            "in": "path",
+            "name": "user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Nama repositori",
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Tag, branch, atau commit",
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Path file di dalam repositori",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/gl/:user/:repo@:tag/:file",
+        "responseNote": "Pola path terdokumentasi di homepage; uji HEAD contoh di atas balas 404 karena repo/tag contoh tidak ada (rute CDN-nya nyata).",
+        "summary": "Sajikan file dari repositori GitLab via CDN",
+        "verifiedStatus": 404
+      },
+      {
+        "example": {
+          "description": "Ambil README.md dari Bitbucket via CDN",
+          "url": "/api/v1/statically/bb/atlassian/aui@9.0.0/README.md"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama pengguna Bitbucket",
+            "in": "path",
+            "name": "user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Nama repositori",
+            "in": "path",
+            "name": "repo",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Tag, branch, atau commit",
+            "in": "path",
+            "name": "tag",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Path file di dalam repositori",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/bb/:user/:repo@:tag/:file",
+        "responseNote": "Pola path terdokumentasi di homepage; uji HEAD balas 200.",
+        "summary": "Sajikan file dari repositori Bitbucket via CDN",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Ambil file dari GitHub Gist via CDN (ganti ID Gist dengan yang asli)",
+          "url": "/api/v1/statically/gist/octocat/1234567890abcdef/raw/abcdef1234567890/README.md"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama pengguna GitHub",
+            "in": "path",
+            "name": "user",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "ID Gist",
+            "in": "path",
+            "name": "gist_id",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Hash commit Gist",
+            "in": "path",
+            "name": "commit",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Nama file di dalam Gist",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/gist/:user/:gist_id/raw/:commit/:file",
+        "responseNote": "Pola path terdokumentasi di homepage; uji HEAD contoh balas 404 karena ID Gist contoh tidak ada (rute CDN-nya nyata).",
+        "summary": "Sajikan file dari GitHub Gist via CDN",
+        "verifiedStatus": 404
+      },
+      {
+        "example": {
+          "description": "Ambil jquery.min.js dari npm via CDN",
+          "url": "/api/v1/statically/npm/jquery@3.7.1/dist/jquery.min.js"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama paket npm",
+            "in": "path",
+            "name": "package",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Versi paket",
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Path file di dalam paket",
+            "in": "path",
+            "name": "file",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/npm/:package@:version/:file",
+        "responseNote": "CDN balas 200 + Content-Type application/javascript; isi file tidak sempat terunduh penuh dari VM ini karena transfer body stall di egress proxy. Endpoint screenshot /img/ sengaja TIDAK dimasukkan: sudah dinonaktifkan menurut homepage dan uji live balas 403.",
+        "summary": "Sajikan file dari paket npm via CDN",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "statically",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Statically",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://scnario-spotify.hf.space",
+    "cacheTtlSec": 300,
+    "category": "Tools",
+    "dailyBudget": null,
+    "description": "Pencarian dan pemutaran lagu Spotify (Space Hugging Face; berstatus PAUSED saat pengecekan 5 Des 2026).",
+    "docsUrl": "https://scnario-spotify.hf.space/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cari lagu coldplay di Spotify",
+          "url": "/api/v1/scnario-spotify/search?q=coldplay"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci pencarian lagu",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Tipe hasil, default track",
+            "in": "query",
+            "name": "type",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hasil, default 10",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/search",
+        "responseNote": "Space PAUSED saat pengecekan (5 Des 2026, balas halaman HF 206); rute diverifikasi dari source code publik server.js.",
+        "summary": "Cari lagu di Spotify",
+        "verifiedStatus": 206
+      },
+      {
+        "example": {
+          "description": "Putar/cari lagu coldplay di Spotify",
+          "url": "/api/v1/scnario-spotify/play?q=coldplay"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Judul atau kata kunci lagu",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/play",
+        "responseNote": "Space PAUSED saat pengecekan (5 Des 2026, balas halaman HF 206); rute diverifikasi dari source code publik server.js.",
+        "summary": "Cari lagu Spotify dan dapatkan info track plus link download",
+        "verifiedStatus": 206
+      }
+    ],
+    "id": "scnario-spotify",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Scnario Spotify",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  }
+]
