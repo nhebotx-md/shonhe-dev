@@ -1,0 +1,1682 @@
+[
+  {
+    "baseUrl": "https://api.open-meteo.com",
+    "cacheTtlSec": 60,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": 10000,
+    "description": "API prakiraan cuaca global gratis tanpa kunci, hingga 16 hari ke depan.",
+    "docsUrl": "https://open-meteo.com/en/docs",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cuaca saat ini di Jakarta",
+          "url": "/api/v1/open-meteo/v1/forecast?latitude=-6.2&longitude=106.8&current=temperature_2m,weather_code"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Lintang WGS84, contoh -6.2 untuk Jakarta",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Bujur WGS84, contoh 106.8 untuk Jakarta",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Variabel kondisi saat ini, contoh temperature_2m,weather_code",
+            "in": "query",
+            "name": "current",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Zona waktu, contoh Asia/Jakarta atau auto",
+            "in": "query",
+            "name": "timezone",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/v1/forecast",
+        "responseNote": "Diuji 5 Des 2026: 429 Daily API request limit exceeded (limit harian IP bersama habis); endpoint dan parameter sesuai docs resmi. Gratis hanya untuk non-komersial, wajib atribusi CC BY 4.0.",
+        "summary": "Cuaca saat ini berdasarkan koordinat",
+        "verifiedStatus": 429
+      },
+      {
+        "example": {
+          "description": "Prakiraan per jam Jakarta 7 hari",
+          "url": "/api/v1/open-meteo/v1/forecast?latitude=-6.2&longitude=106.8&hourly=temperature_2m,precipitation&forecast_days=7"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Lintang WGS84",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Bujur WGS84",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Variabel per jam, contoh temperature_2m,precipitation",
+            "in": "query",
+            "name": "hourly",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hari prakiraan, 1-16, default 7",
+            "in": "query",
+            "name": "forecast_days",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/v1/forecast",
+        "responseNote": "Path sama dengan endpoint current (hanya parameter berbeda); saat diuji 5 Des 2026 mengembalikan 429 karena limit harian IP bersama habis.",
+        "summary": "Prakiraan cuaca per jam hingga 16 hari",
+        "verifiedStatus": 429
+      },
+      {
+        "example": {
+          "description": "Suhu maks/min harian Jakarta 7 hari",
+          "url": "/api/v1/open-meteo/v1/forecast?latitude=-6.2&longitude=106.8&daily=temperature_2m_max,temperature_2m_min&timezone=Asia/Jakarta&forecast_days=7"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Lintang WGS84",
+            "in": "query",
+            "name": "latitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Bujur WGS84",
+            "in": "query",
+            "name": "longitude",
+            "required": true,
+            "type": "number"
+          },
+          {
+            "description": "Variabel harian, contoh temperature_2m_max,temperature_2m_min",
+            "in": "query",
+            "name": "daily",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Wajib bila memakai daily, contoh Asia/Jakarta",
+            "in": "query",
+            "name": "timezone",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hari prakiraan, 1-16",
+            "in": "query",
+            "name": "forecast_days",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/v1/forecast",
+        "responseNote": "Path sama dengan endpoint current (hanya parameter berbeda); saat diuji 5 Des 2026 mengembalikan 429 karena limit harian IP bersama habis.",
+        "summary": "Prakiraan cuaca harian (agregat per hari)",
+        "verifiedStatus": 429
+      }
+    ],
+    "id": "open-meteo",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Open-Meteo",
+    "rateLimitPerMin": 600,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://data.bmkg.go.id",
+    "cacheTtlSec": 60,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": null,
+    "description": "Data terbuka resmi BMKG: prakiraan cuaca desa/kelurahan dan data gempabumi.",
+    "docsUrl": "https://data.bmkg.go.id/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Gempa terbaru BMKG",
+          "url": "/api/v1/bmkg/DataMKG/TEWS/autogempa.json"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/DataMKG/TEWS/autogempa.json",
+        "responseNote": "Terverifikasi 200: {\"Infogempa\":{\"gempa\":{\"Tanggal\":\"04 Des 2026\",\"Magnitude\":\"4.4\",...}}}. Wajib mencantumkan BMKG sebagai sumber data.",
+        "summary": "Gempabumi terbaru (M 5.0+ atau dirasakan)",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "15 gempa M 5.0+ terbaru",
+          "url": "/api/v1/bmkg/DataMKG/TEWS/gempaterkini.json"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/DataMKG/TEWS/gempaterkini.json",
+        "responseNote": "Terverifikasi 200: array 15 gempa dengan Tanggal, Magnitude, Kedalaman, Coordinates, Wilayah.",
+        "summary": "Daftar 15 gempabumi M 5.0+ terbaru",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "15 gempa dirasakan terbaru",
+          "url": "/api/v1/bmkg/DataMKG/TEWS/gempadirasakan.json"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/DataMKG/TEWS/gempadirasakan.json",
+        "responseNote": "Terverifikasi 200: array 15 gempa dirasakan beserta skala MMI wilayah yang merasakan.",
+        "summary": "Daftar 15 gempabumi dirasakan terbaru",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "bmkg",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "BMKG Data Terbuka",
+    "rateLimitPerMin": 60,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://gempa.ndav.my.id",
+    "cacheTtlSec": 60,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": null,
+    "description": "API gempa BMKG dan prakiraan cuaca per jam berbasis Open-Meteo.",
+    "docsUrl": "https://gempa.ndav.my.id/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Gempa terbaru",
+          "url": "/api/v1/gempa-ndav/api/earthquakes/latest"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/earthquakes/latest",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"source\":\"BMKG TEWS\",\"data\":{\"Tanggal\":\"04 Des 2026\",\"Magnitude\":\"4.4\",...}}. Spesifikasi lengkap di /api/openapi.json.",
+        "summary": "Gempabumi terbaru BMKG",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "15 gempa terbaru",
+          "url": "/api/v1/gempa-ndav/api/earthquakes/recent?limit=15"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Filter level, contoh all",
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kata kunci pencarian wilayah",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah item, contoh 15",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/earthquakes/recent",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"data\":{\"total\":15,\"count\":15,\"items\":[...]}}.",
+        "summary": "Daftar gempa M 5.0+ terbaru",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "15 gempa dirasakan terbaru",
+          "url": "/api/v1/gempa-ndav/api/earthquakes/felt?limit=15"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Filter level",
+            "in": "query",
+            "name": "level",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kata kunci pencarian wilayah",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah item, contoh 15",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/earthquakes/felt",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"data\":{\"total\":15,\"items\":[...]}}.",
+        "summary": "Daftar gempa dirasakan (MMI) terbaru",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Ringkasan gempa",
+          "url": "/api/v1/gempa-ndav/api/earthquakes/summary"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/earthquakes/summary",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"data\":{\"counts\":{\"recent\":15,\"felt\":15},\"latest\":{...}}}.",
+        "summary": "Ringkasan lengkap gempa BMKG",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Cari kota Jakarta",
+          "url": "/api/v1/gempa-ndav/api/weather/cities?q=Jakarta"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci nama kota",
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/weather/cities",
+        "responseNote": "Terverifikasi 200: 7 kota preset dengan slug, nama, latitude, longitude.",
+        "summary": "Daftar dan pencarian kota untuk prakiraan cuaca",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Prakiraan cuaca Jakarta",
+          "url": "/api/v1/gempa-ndav/api/weather/forecast?city=Jakarta"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama kota preset, contoh Jakarta",
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Lintang (alternatif city)",
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "description": "Bujur (alternatif city)",
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "description": "Nama lokasi tampilan",
+            "in": "query",
+            "name": "name",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/weather/forecast",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"source\":\"Open-Meteo\",\"data\":{\"location\":{\"name\":\"Jakarta\",...}}}.",
+        "summary": "Prakiraan cuaca real-time, 12 jam dan 5 hari",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Peringatan aktif untuk Jakarta",
+          "url": "/api/v1/gempa-ndav/api/alerts?city=Jakarta"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama kota, contoh Jakarta",
+            "in": "query",
+            "name": "city",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Lintang",
+            "in": "query",
+            "name": "lat",
+            "required": false,
+            "type": "number"
+          },
+          {
+            "description": "Bujur",
+            "in": "query",
+            "name": "lon",
+            "required": false,
+            "type": "number"
+          }
+        ],
+        "path": "/api/alerts",
+        "responseNote": "Terverifikasi 200: {\"ok\":true,\"source\":\"Quakemon Alert Engine\",\"data\":{\"weatherLocation\":{...}}}.",
+        "summary": "Evaluasi peringatan gempa dan cuaca aktif",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "gempa-ndav",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Quakemon (Gempa NDAV)",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://ibnux.github.io",
+    "cacheTtlSec": 3600,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": null,
+    "description": "File JSON statis prakiraan cuaca BMKG 3 harian per wilayah Indonesia.",
+    "docsUrl": "https://ibnux.github.io/BMKG-importer/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Daftar wilayah cuaca BMKG",
+          "url": "/api/v1/ibnux/BMKG-importer/cuaca/wilayah.json"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/BMKG-importer/cuaca/wilayah.json",
+        "responseNote": "Terverifikasi 200: array wilayah {\"id\":\"501397\",\"propinsi\":\"Aceh\",\"kota\":\"Kota Banda Aceh\",\"lat\":\"5.544910\",\"lon\":\"95.343120\"}. Repo berlisensi MIT; data BMKG wajib disebut sumbernya.",
+        "summary": "Daftar seluruh wilayah beserta kode dan koordinat",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Cuaca Kota Banda Aceh",
+          "url": "/api/v1/ibnux/BMKG-importer/cuaca/501397.json"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kode wilayah dari wilayah.json, contoh 501397",
+            "in": "path",
+            "name": "idWilayah",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/BMKG-importer/cuaca/{idWilayah}.json",
+        "responseNote": "Terverifikasi 200, TAPI isi saat ini array kosong [] untuk kode yang diuji (501233 dan 501397) — data tampaknya sudah lama tidak diperbarui (repo terakhir commit ~3 tahun lalu).",
+        "summary": "Prakiraan cuaca 3 harian untuk satu kode wilayah",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Ikon cuaca kode 5",
+          "url": "/api/v1/ibnux/BMKG-importer/icon/5.png"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kode cuaca BMKG, contoh 5",
+            "in": "path",
+            "name": "kodeCuaca",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/BMKG-importer/icon/{kodeCuaca}.png",
+        "responseNote": "Terverifikasi 200: file PNG 19.172 byte. Bukan JSON.",
+        "summary": "Ikon PNG kondisi cuaca berdasarkan kode cuaca",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "ibnux",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "BMKG Importer (IbnuX)",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://kbbi.raf555.dev",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "API KBBI tidak resmi dengan 211.500 entri edisi Oktober 2026.",
+    "docsUrl": "https://kbbi.raf555.dev/swagger/index.html",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Definisi kata senja",
+          "url": "/api/v1/kbbi/api/v1/entry/senja"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata/lema, contoh senja",
+            "in": "path",
+            "name": "entry",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Nomor entri bila ada homonim",
+            "in": "query",
+            "name": "entryNo",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Kembalikan data mentah",
+            "in": "query",
+            "name": "raw",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/entry/{entry}",
+        "responseNote": "Terverifikasi 200: {\"lemma\":\"senja\",\"entries\":[{\"entry\":\"sen.ja\",\"pronunciation\":\"sênja\",\"definitions\":[{\"definition\":\"waktu (hari) setengah gelap sesudah matahari terbenam\",...}]}]}.",
+        "summary": "Lihat definisi satu lema KBBI",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Cari lema berawalan senja",
+          "url": "/api/v1/kbbi/api/v1/entry/_search?entry=senja&limit=5"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci pencarian, contoh senja",
+            "in": "query",
+            "name": "entry",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hasil, contoh 5",
+            "in": "query",
+            "name": "limit",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/v1/entry/_search",
+        "responseNote": "Terverifikasi 200: {\"lemmas\":[\"senja\",\"senja astronomis\",\"senja bahari\",\"senja buta\",\"senja kala\"]}.",
+        "summary": "Cari lema berdasarkan awalan kata",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Lema acak KBBI",
+          "url": "/api/v1/kbbi/api/v1/entry/_random"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kembalikan data mentah",
+            "in": "query",
+            "name": "raw",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jangan redirect, kembalikan JSON langsung",
+            "in": "query",
+            "name": "noredirect",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/entry/_random",
+        "responseNote": "Terverifikasi 302: redirect ke /api/v1/entry/<lema acak> — ikuti redirect untuk mendapat definisi.",
+        "summary": "Ambil satu lema acak",
+        "verifiedStatus": 302
+      },
+      {
+        "example": {
+          "description": "Lema KBBI hari ini",
+          "url": "/api/v1/kbbi/api/v1/entry/_wotd"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kembalikan data mentah",
+            "in": "query",
+            "name": "raw",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jangan redirect, kembalikan JSON langsung",
+            "in": "query",
+            "name": "noredirect",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/entry/_wotd",
+        "responseNote": "Terverifikasi 302: redirect ke /api/v1/entry/<lema hari ini> — ikuti redirect untuk mendapat definisi.",
+        "summary": "Lema hari ini (word of the day)",
+        "verifiedStatus": 302
+      }
+    ],
+    "id": "kbbi",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "KBBI",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://ligaindonesia-api.vercel.app",
+    "cacheTtlSec": 300,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "API tidak resmi Liga 1 Indonesia hasil scraping: tim, klasemen, jadwal, dan statistik.",
+    "docsUrl": "https://ligaindonesia-api.vercel.app/docs",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Klasemen Liga 1",
+          "url": "/api/v1/ligaindonesia/api/v1/standings"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/standings",
+        "responseNote": "Path terdokumentasi di openapi.json, TAPI diuji 2x 5 Des 2026: 500 FUNCTION_INVOCATION_FAILED — backend scraping Vercel sedang gagal.",
+        "summary": "Klasemen Liga 1 Indonesia",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Jadwal pekan ke-1",
+          "url": "/api/v1/ligaindonesia/api/v1/matchday?gameweek=1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nomor pekan pertandingan, contoh 1",
+            "in": "query",
+            "name": "gameweek",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/matchday",
+        "responseNote": "Path terdokumentasi di openapi.json, TAPI diuji 5 Des 2026: 500 FUNCTION_INVOCATION_FAILED — backend scraping Vercel sedang gagal.",
+        "summary": "Jadwal pertandingan per pekan",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Daftar tim Liga 1",
+          "url": "/api/v1/ligaindonesia/api/v1/teams"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/teams",
+        "responseNote": "Terverifikasi 200, TAPI data kosong: {\"success\":true,\"data\":[]} — kemungkinan scraper sumber juga sedang gagal.",
+        "summary": "Daftar tim Liga 1 Indonesia",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Top skor Liga 1",
+          "url": "/api/v1/ligaindonesia/api/v1/statistics/topscorer"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/statistics/topscorer",
+        "responseNote": "Path terdokumentasi di openapi.json, TAPI diuji 5 Des 2026: 500 FUNCTION_INVOCATION_FAILED — backend scraping Vercel sedang gagal.",
+        "summary": "Daftar pencetak gol terbanyak",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Laga berikutnya",
+          "url": "/api/v1/ligaindonesia/api/v1/nextmatch"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/nextmatch",
+        "responseNote": "Path terdokumentasi di openapi.json, TAPI diuji 5 Des 2026: 500 FUNCTION_INVOCATION_FAILED — backend scraping Vercel sedang gagal.",
+        "summary": "Pertandingan berikutnya",
+        "verifiedStatus": 500
+      }
+    ],
+    "id": "ligaindonesia",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Liga Indonesia API",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://srv.shabriafrizal.art/bukuacak/api/v1",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "Rekomendasi dan koleksi buku Indonesia; semua endpoint publik tanpa API key (API berjalan di host srv.shabriafrizal.art, dokumentasi di aplikasi Vercel).",
+    "docsUrl": "https://bukuacak.vercel.app/api",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Daftar buku genre Romance halaman 1",
+          "url": "/api/v1/bukuacak/book?page=1&genre=Romance"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Urutan: newest, oldest, titleAZ, titleZA, priceLowHigh, priceHighLow",
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Nomor halaman, contoh 1",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Tahun terbit, contoh 2023",
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Genre buku, contoh Romance",
+            "in": "query",
+            "name": "genre",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kata kunci judul/penulis, contoh cinta",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/book",
+        "responseNote": "Terverifikasi 200: {\"books\":[{\"_id\":\"...\",\"title\":\"Asmaraloka Plus Chapter\",\"author\":{\"name\":\"Arata Kim\"},...}]}.",
+        "summary": "Daftar buku dengan filter dan pengurutan",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Detail buku Harry Potter dan Si Anak Terkutuk",
+          "url": "/api/v1/bukuacak/book/6782324379bd51cee772b72d"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID buku, contoh 6782324379bd51cee772b72d",
+            "in": "path",
+            "name": "_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/book/{_id}",
+        "responseNote": "Terverifikasi 200: detail lengkap buku (judul, penulis, kategori, sinopsis). Alternatif: /book?_id=<id> juga didukung per docs.",
+        "summary": "Detail satu buku berdasarkan ID",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Buku Romance acak",
+          "url": "/api/v1/bukuacak/random_book?genre=Romance"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Tahun terbit, contoh 2023",
+            "in": "query",
+            "name": "year",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Genre buku, contoh Romance",
+            "in": "query",
+            "name": "genre",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kata kunci, contoh cinta",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/random_book",
+        "responseNote": "Terverifikasi 200: satu objek buku acak {\"_id\":\"...\",\"title\":\"Cahaya Mentari Pagi\",...}.",
+        "summary": "Ambil satu buku acak dengan filter opsional",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Statistik genre buku",
+          "url": "/api/v1/bukuacak/stats/genre"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/stats/genre",
+        "responseNote": "Terverifikasi 200: {\"genre_statistics\":[{\"count\":306,\"genre\":\"Picture Books\"},{\"count\":260,\"genre\":\"Self-Improvement\"},...]}.",
+        "summary": "Statistik jumlah buku per genre",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "bukuacak",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Bukuacak",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://bank.thecloudalert.com",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "Daftar bank Indonesia menurut OJK dalam format Select2 dan DataTable.",
+    "docsUrl": "https://bank.thecloudalert.com/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cari bank BRI format Select2",
+          "url": "/api/v1/bank/api/select2/?keyword=bri"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Filter nama bank, contoh bri",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/select2/",
+        "responseNote": "Endpoint terdokumentasi di halaman utama, TAPI diuji 2x 5 Des 2026: 500 (body kosong). Lisensi API dan framework MIT.",
+        "summary": "Daftar bank format Select2 (id dan nama)",
+        "verifiedStatus": 500
+      },
+      {
+        "example": {
+          "description": "Cari bank Victoria format DataTable",
+          "url": "/api/v1/bank/api/get/?keyword=vict"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Filter nama bank, contoh vict",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/api/get/",
+        "responseNote": "Terverifikasi 200: {\"data\":[[\"71\",\"BANK UMUM SWASTA NASIONAL\",\"566\",\"PT BANK VICTORIA INTERNATIONAL Tbk\",...]],\"recordsTotal\":\"2\"}.",
+        "summary": "Daftar bank format DataTable (lengkap dengan alamat dan telepon)",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "bank",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Bank Indonesia (SEME)",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://alamat.thecloudalert.com",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "Alamat Indonesia berjenjang provinsi hingga kelurahan plus kode pos.",
+    "docsUrl": "https://alamat.thecloudalert.com/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Daftar provinsi",
+          "url": "/api/v1/alamat/api/provinsi/get/"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/provinsi/get/",
+        "responseNote": "Terverifikasi 200: {\"status\":200,\"message\":\"Berhasil\",\"result\":[{\"id\":\"1\",\"text\":\"Bali\"},...]}. Lisensi MIT.",
+        "summary": "Daftar seluruh provinsi Indonesia",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kabupaten/kota di provinsi id 32",
+          "url": "/api/v1/alamat/api/kabkota/get/?d_provinsi_id=32"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID provinsi dari endpoint provinsi, contoh 32",
+            "in": "query",
+            "name": "d_provinsi_id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/kabkota/get/",
+        "responseNote": "Terverifikasi 200: array {\"id\",\"text\"} kabupaten/kota.",
+        "summary": "Daftar kabupaten/kota berdasarkan provinsi",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kecamatan di kabupaten/kota id 1",
+          "url": "/api/v1/alamat/api/kecamatan/get/?d_kabkota_id=1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID kabupaten/kota, contoh 1",
+            "in": "query",
+            "name": "d_kabkota_id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/kecamatan/get/",
+        "responseNote": "Terverifikasi 200: contoh hasil Abiansemal, Kuta.",
+        "summary": "Daftar kecamatan berdasarkan kabupaten/kota",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kelurahan di kecamatan id 1",
+          "url": "/api/v1/alamat/api/kelurahan/get/?d_kecamatan_id=1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID kecamatan, contoh 1",
+            "in": "query",
+            "name": "d_kecamatan_id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/kelurahan/get/",
+        "responseNote": "Terverifikasi 200: contoh hasil Abiansemal, Angantaka.",
+        "summary": "Daftar kelurahan/desa berdasarkan kecamatan",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kode pos kecamatan id 1",
+          "url": "/api/v1/alamat/api/kodepos/get/?d_kabkota_id=1&d_kecamatan_id=1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID kabupaten/kota, contoh 1",
+            "in": "query",
+            "name": "d_kabkota_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "ID kecamatan, contoh 1",
+            "in": "query",
+            "name": "d_kecamatan_id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/kodepos/get/",
+        "responseNote": "Terverifikasi 200: {\"result\":[{\"id\":\"2\",\"text\":\"80352\"}]}.",
+        "summary": "Daftar kode pos berdasarkan kabupaten/kota dan kecamatan",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Cari alamat Soreang",
+          "url": "/api/v1/alamat/api/cari/index/?keyword=Soreang"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci alamat, contoh Soreang",
+            "in": "query",
+            "name": "keyword",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/cari/index/",
+        "responseNote": "Terverifikasi 200: hasil berisi negara, provinsi, kabkota, kecamatan, desakel.",
+        "summary": "Cari alamat lengkap berdasarkan kata kunci",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "alamat",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Alamat Indonesia (SEME)",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://nbc.vanmason.web.id",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "API kode pos Indonesia.",
+    "docsUrl": "https://nbc.vanmason.web.id/",
+    "endpoints": [],
+    "id": "nbc",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "NBC Kode Pos Indonesia",
+    "rateLimitPerMin": 30,
+    "status": "unmapped",
+    "tosStatus": "unknown",
+    "unmappedReason": "Root hanya mengembalikan {\"APP\":\"API Kodepos Indonesia\",\"VERSION\":\"1.0.0\"}; /docs, /openapi.json, dan /api semuanya 404; curl mendapat halaman tantangan Cloudflare sehingga tidak ada endpoint yang bisa diverifikasi."
+  },
+  {
+    "baseUrl": "https://nusantara.clowdlab.com",
+    "cacheTtlSec": 3600,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "API wilayah administratif Indonesia lengkap hingga desa plus parsing NIK dan kode pos.",
+    "docsUrl": "https://nusantara.clowdlab.com/docs",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Daftar 38 provinsi",
+          "url": "/api/v1/nusantara/api/v1/regions/provinces"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/regions/provinces",
+        "responseNote": "Terverifikasi 200: array provinsi dengan id, nama, ibu kota, koordinat, zona waktu. Rate limit wilayah 1.000/menit/IP per docs; lisensi MIT.",
+        "summary": "Daftar seluruh provinsi Indonesia",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Detail Jawa Barat",
+          "url": "/api/v1/nusantara/api/v1/regions/provinces/32"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID provinsi, contoh 32 (Jawa Barat)",
+            "in": "path",
+            "name": "province_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/regions/provinces/{province_id}",
+        "responseNote": "Terverifikasi 200: {\"id\":\"32\",\"name\":\"Jawa Barat\",\"capital\":\"Bandung\",...}.",
+        "summary": "Detail satu provinsi berdasarkan ID",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kabupaten/kota Jawa Barat",
+          "url": "/api/v1/nusantara/api/v1/regions/provinces/32/regencies"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID provinsi, contoh 32",
+            "in": "path",
+            "name": "province_id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/regions/provinces/{province_id}/regencies",
+        "responseNote": "Terverifikasi 200: array kabupaten/kota, contoh Kabupaten Bandung (id 3204).",
+        "summary": "Daftar kabupaten/kota dalam satu provinsi",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Cari wilayah bernama Bandung",
+          "url": "/api/v1/nusantara/api/v1/regions/search?q=Bandung"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci nama wilayah, contoh Bandung",
+            "in": "query",
+            "name": "q",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hasil",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Aktifkan pencarian fuzzy",
+            "in": "query",
+            "name": "fuzzy",
+            "required": false,
+            "type": "boolean"
+          }
+        ],
+        "path": "/api/v1/regions/search",
+        "responseNote": "Terverifikasi 200: hasil terkelompok provinces/regencies/districts/villages.",
+        "summary": "Cari wilayah administratif berdasarkan nama",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Wilayah kode pos 40115",
+          "url": "/api/v1/nusantara/api/v1/postal-codes/40115"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kode pos 5 digit, contoh 40115",
+            "in": "path",
+            "name": "postal_code",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/postal-codes/{postal_code}",
+        "responseNote": "Terverifikasi 200: {\"postal_code\":\"40115\",\"is_valid\":true,\"province_id\":\"32\",\"regency_id\":\"3273\",\"villages\":[{\"name\":\"Citarum\"}]}. Rate limit kode pos 300/menit/IP.",
+        "summary": "Uraikan hierarki wilayah dari satu kode pos",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Parsing NIK via POST body {\"nik\": \"3273010101900001\"}",
+          "url": "/api/v1/nusantara/api/v1/nik/parse"
+        },
+        "method": "POST",
+        "params": [
+          {
+            "description": "NIK 16 digit, dikirim dalam JSON body {\"nik\": \"...\"}",
+            "in": "body",
+            "name": "nik",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/v1/nik/parse",
+        "responseNote": "Terverifikasi 400 dengan NIK dummy 0000000000000000: {\"error\":{\"code\":\"INVALID_INPUT\",\"message\":\"Invalid NIK: Province code cannot be '00'.\"}} — endpoint hidup dan validasi berjalan. Rate limit NIK 20/menit/IP. JANGAN log NIK asli pengguna.",
+        "summary": "Uraikan info demografis dari NIK (via body, bukan URL)",
+        "verifiedStatus": 400
+      },
+      {
+        "example": {
+          "description": "Cek kesehatan Nusantara API",
+          "url": "/api/v1/nusantara/health"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/health",
+        "responseNote": "Terverifikasi 200: {\"status\":\"healthy\",\"database\":\"connected\",\"cache\":\"connected\"}.",
+        "summary": "Status kesehatan layanan",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "nusantara",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Nusantara API",
+    "rateLimitPerMin": 1000,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://maganghub.ndav.my.id",
+    "cacheTtlSec": 300,
+    "category": "Data Indonesia",
+    "dailyBudget": null,
+    "description": "API lowongan magang Kemnaker: pencarian magang, perusahaan, provinsi, dan kota.",
+    "docsUrl": "https://maganghub.ndav.my.id/docs",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Lowongan magang bidang IT",
+          "url": "/api/v1/maganghub/api/scrape/internships?keyword=IT&limit=3"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci lowongan, contoh IT",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Filter nama perusahaan",
+            "in": "query",
+            "name": "company",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah item, contoh 3",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Nomor halaman",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/scrape/internships",
+        "responseNote": "Terverifikasi 200: {\"sourceUrl\":\"https://api.kemnaker.go.id/maganghub/vacancy/...\",\"total\":3,\"items\":[...]} — data dari API resmi Kemnaker.",
+        "summary": "Cari daftar lowongan magang",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "3 perusahaan magang",
+          "url": "/api/v1/maganghub/api/scrape/companies?limit=3"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci nama perusahaan",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Arah urutan, asc atau desc",
+            "in": "query",
+            "name": "order_direction",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Nomor halaman",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Jumlah item, contoh 3",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Item per halaman",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/scrape/companies",
+        "responseNote": "Terverifikasi 200: {\"total\":3,\"companies\":[{\"id_perusahaan\":\"...\",...}]}.",
+        "summary": "Daftar perusahaan penyelenggara magang",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "3 provinsi pertama",
+          "url": "/api/v1/maganghub/api/scrape/provinces?limit=3"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci nama provinsi",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kolom pengurutan",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Arah urutan, asc atau desc",
+            "in": "query",
+            "name": "order_direction",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Nomor halaman",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Jumlah item, contoh 3",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Item per halaman",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/scrape/provinces",
+        "responseNote": "Terverifikasi 200: {\"total\":3,\"items\":[{\"id_propinsi\":\"...\",...}]}.",
+        "summary": "Daftar provinsi dari data Kemnaker",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "3 kota pertama",
+          "url": "/api/v1/maganghub/api/scrape/cities?limit=3"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kata kunci nama kota",
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Kolom pengurutan",
+            "in": "query",
+            "name": "order_by",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Arah urutan, asc atau desc",
+            "in": "query",
+            "name": "order_direction",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Nomor halaman",
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Jumlah item, contoh 3",
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Item per halaman",
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/scrape/cities",
+        "responseNote": "Terverifikasi 200: {\"total\":3,\"items\":[{\"id_kabupaten\":\"...\",...}]}.",
+        "summary": "Daftar kota/kabupaten dari data Kemnaker",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "maganghub",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Magang Hub API",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://doa-doa-api-ahmadramadhan.fly.dev",
+    "cacheTtlSec": 3600,
+    "category": "Islami",
+    "dailyBudget": null,
+    "description": "Kumpulan doa harian Islam beserta ayat, latin, dan artinya.",
+    "docsUrl": "https://doa-doa-api-ahmadramadhan.fly.dev/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Semua doa harian",
+          "url": "/api/v1/doa/api"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api",
+        "responseNote": "Terverifikasi 200: array doa {\"id\":\"1\",\"doa\":\"Doa sebelum tidur\",\"ayat\":\"...\",\"latin\":\"...\",\"artinya\":\"...\"}.",
+        "summary": "Daftar semua doa harian",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Doa sebelum tidur (id 1)",
+          "url": "/api/v1/doa/api/1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID doa, contoh 1",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/{id}",
+        "responseNote": "Terverifikasi 200: satu objek doa id 1.",
+        "summary": "Doa spesifik berdasarkan ID",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Doa sebelum tidur",
+          "url": "/api/v1/doa/api/doa/tidur"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama doa tanpa kata 'doa' di depan, contoh tidur",
+            "in": "path",
+            "name": "doa",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/doa/{doa}",
+        "responseNote": "Terverifikasi 200: {\"id\":\"1\",\"doa\":\"Doa sebelum tidur\",...}.",
+        "summary": "Cari doa berdasarkan nama doa",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Doa acak",
+          "url": "/api/v1/doa/api/doa/v1/random"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/doa/v1/random",
+        "responseNote": "Terverifikasi 200: array berisi satu doa acak, contoh id 11 Doa setelah wudhu.",
+        "summary": "Ambil satu doa acak",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "doa",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "API Doa Harian",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "unknown",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://api.puasa-sunnah.granitebps.com",
+    "cacheTtlSec": 3600,
+    "category": "Islami",
+    "dailyBudget": null,
+    "description": "Jadwal puasa sunnah (Senin Kamis, Ayyamul Bidh, dan lainnya) berdasarkan kalender Hijriah Kemenag.",
+    "docsUrl": "https://api.puasa-sunnah.granitebps.com/swagger/index.html",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Jadwal puasa sunnah Desember 2026",
+          "url": "/api/v1/puasa/api/v1/fastings?month=12&Year=2026"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "ID tipe puasa, contoh 1 (Senin Kamis)",
+            "in": "query",
+            "name": "type_id",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Tanggal, contoh 3",
+            "in": "query",
+            "name": "day",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Bulan, contoh 12",
+            "in": "query",
+            "name": "month",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Tahun (huruf Y kapital sesuai spesifikasi), contoh 2026",
+            "in": "query",
+            "name": "Year",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/v1/fastings",
+        "responseNote": "Terverifikasi 200: array jadwal {\"id\":778,\"date\":\"2026-12-03\",\"human_date\":\"Thursday, 03 December 2026\",\"type\":{\"name\":\"Puasa Senin Kamis\"}}. Spesifikasi di /swagger/doc.json, lisensi MIT. Endpoint admin (POST/PUT/DELETE) sengaja tidak dipetakan.",
+        "summary": "Daftar jadwal puasa sunnah (filter hari/bulan/tahun/tipe)",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Kategori puasa",
+          "url": "/api/v1/puasa/api/v1/categories"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/categories",
+        "responseNote": "Terverifikasi 200: {\"data\":[{\"id\":1,\"name\":\"Puasa Sunnah\"}]}.",
+        "summary": "Daftar kategori puasa",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Tipe puasa sunnah",
+          "url": "/api/v1/puasa/api/v1/types"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/types",
+        "responseNote": "Terverifikasi 200: {\"data\":[{\"id\":1,\"name\":\"Puasa Senin Kamis\"},{\"id\":2,\"name\":\"Puasa Ayyamul Bidh\"},...]}.",
+        "summary": "Daftar tipe puasa sunnah",
+        "verifiedStatus": 200
+      },
+      {
+        "example": {
+          "description": "Sumber jadwal puasa",
+          "url": "/api/v1/puasa/api/v1/sources"
+        },
+        "method": "GET",
+        "params": [],
+        "path": "/api/v1/sources",
+        "responseNote": "Terverifikasi 200: array sumber berupa URL artikel (detik, kumparan, dan lainnya).",
+        "summary": "Daftar sumber referensi jadwal",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "puasa",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Puasa Sunnah API",
+    "rateLimitPerMin": 30,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://geocoding-api.open-meteo.com",
+    "cacheTtlSec": 60,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": 10000,
+    "description": "Pencarian kota/lokasi untuk mendapatkan koordinat (geocoding) Open-Meteo.",
+    "docsUrl": "https://open-meteo.com/en/docs/geocoding-api",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Cari koordinat kota Jakarta",
+          "url": "/api/v1/open-meteo-geocoding/v1/search?name=Jakarta&count=1"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Nama lokasi, contoh Jakarta",
+            "in": "query",
+            "name": "name",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "description": "Jumlah hasil, contoh 1",
+            "in": "query",
+            "name": "count",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Bahasa hasil, contoh id",
+            "in": "query",
+            "name": "language",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "path": "/v1/search",
+        "responseNote": "HOST BERBEDA: geocoding-api.open-meteo.com (bukan api.open-meteo.com), perlu baseUrl terpisah saat implementasi. Terverifikasi 200: Jakarta lat -6.21462 lon 106.84513.",
+        "summary": "Cari kota/lokasi untuk mendapatkan koordinat (geocoding)",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "open-meteo-geocoding",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "Open-Meteo Geocoding",
+    "rateLimitPerMin": 600,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  },
+  {
+    "baseUrl": "https://api.bmkg.go.id",
+    "cacheTtlSec": 60,
+    "category": "Cuaca & Gempa",
+    "dailyBudget": null,
+    "description": "Prakiraan cuaca 3 harian per kelurahan/desa (per 3 jam) dari BMKG. Wajib mencantumkan BMKG sebagai sumber.",
+    "docsUrl": "https://api.bmkg.go.id/",
+    "endpoints": [
+      {
+        "example": {
+          "description": "Prakiraan cuaca Kelurahan Kemayoran, Jakarta Pusat",
+          "url": "/api/v1/bmkg-cuaca/publik/prakiraan-cuaca?adm4=31.71.03.1001"
+        },
+        "method": "GET",
+        "params": [
+          {
+            "description": "Kode wilayah administrasi tingkat IV, contoh 31.71.03.1001 (Kelurahan Kemayoran)",
+            "in": "query",
+            "name": "adm4",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/publik/prakiraan-cuaca",
+        "responseNote": "Terverifikasi 200: lokasi + array cuaca (t suhu, hu, weather_desc, ws). Wajib mencantumkan BMKG sebagai sumber.",
+        "summary": "Prakiraan cuaca 3 harian per kelurahan/desa (per 3 jam)",
+        "verifiedStatus": 200
+      }
+    ],
+    "id": "bmkg-cuaca",
+    "keyEnv": null,
+    "keyRequired": false,
+    "name": "BMKG Prakiraan Cuaca",
+    "rateLimitPerMin": 60,
+    "status": "mapped",
+    "tosStatus": "checked-ok",
+    "unmappedReason": null
+  }
+]
