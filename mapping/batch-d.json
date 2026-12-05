@@ -1,0 +1,467 @@
+[
+  {
+    "id": "session-site",
+    "name": "VENOM MD Session Generator",
+    "category": "WhatsApp",
+    "baseUrl": "https://session-site-2odn.onrender.com/",
+    "docsUrl": "https://session-site-2odn.onrender.com/",
+    "description": "Generator sesi bot WhatsApp VENOM MD lewat scan QR atau pairing code, dengan ID sesi VENOM-XXXX-XXXX yang kedaluwarsa dalam 24 jam.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/session",
+        "method": "POST",
+        "summary": "Membuat sesi WhatsApp baru lewat QR atau pairing code.",
+        "params": [
+          {
+            "name": "method",
+            "in": "body",
+            "required": true,
+            "type": "string",
+            "description": "Metode tautan: 'qr' (scan QR) atau 'pair' (pairing code)."
+          },
+          {
+            "name": "number",
+            "in": "body",
+            "required": false,
+            "type": "string",
+            "description": "Nomor WhatsApp digit saja dengan kode negara (8-15 digit); wajib bila method='pair'."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/session-site/api/session",
+          "description": "Memulai sesi QR baru (body JSON {\"method\":\"qr\"}) dan menerima id sesi untuk polling."
+        },
+        "responseNote": "Terverifikasi 200: {\"id\":\"892c3b7a70878b62f508dd23\",\"method\":\"qr\"}. Sesi uji langsung dihapus lagi via DELETE.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/session/{id}",
+        "method": "GET",
+        "summary": "Memeriksa status sesi: QR/pairing code, status koneksi, dan sisa waktu kedaluwarsa.",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID sesi dari POST /api/session."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/session-site/api/session/892c3b7a70878b62f508dd23",
+          "description": "Polling status sesi yang sedang dibuat."
+        },
+        "responseNote": "Terverifikasi 404 untuk id tak dikenal: {\"error\":\"Session not found or expired. Start again.\"}. Sesi valid mengembalikan status, QR/pairing code, dan expiresIn (polling tiap ~1,8 detik di halaman).",
+        "verifiedStatus": 404
+      },
+      {
+        "path": "/api/session/{id}",
+        "method": "DELETE",
+        "summary": "Membatalkan dan menghapus sesi yang sedang dibuat.",
+        "params": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "description": "ID sesi yang akan dibatalkan."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/session-site/api/session/892c3b7a70878b62f508dd23",
+          "description": "Membatalkan sesi uji setelah selesai."
+        },
+        "responseNote": "Terverifikasi 200: {\"ok\":true}.",
+        "verifiedStatus": 200
+      }
+    ]
+  },
+  {
+    "id": "ahmadminipair",
+    "name": "AHMAD-MD Pairing",
+    "category": "WhatsApp",
+    "baseUrl": "https://ahmadminipair.vercel.app/",
+    "docsUrl": "https://ahmadminipair.vercel.app/",
+    "description": "Portal pairing gratis bot WhatsApp AHMAD-MD (844+ perintah): masukkan nomor, dapatkan pairing code, bot langsung aktif 24/7.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/code",
+        "method": "GET",
+        "summary": "Meminta pairing code WhatsApp untuk nomor yang diberikan.",
+        "params": [
+          {
+            "name": "number",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Nomor WhatsApp lengkap dengan kode negara, digit saja (contoh: 6281234567890)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/ahmadminipair/code?number=6281234567890",
+          "description": "Meminta pairing code untuk nomor contoh."
+        },
+        "responseNote": "Terverifikasi 200 dengan nomor dummy: {\"code\":\"R7KECBSC\",\"status\":\"new_pairing\"}. Kode berlaku sekitar 1 menit; hubungkan via WhatsApp > Perangkat Tertaut > Tautkan dengan nomor telepon.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/status",
+        "method": "GET",
+        "summary": "Melihat status server pairing dan jumlah bot yang sedang terhubung.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/ahmadminipair/status",
+          "description": "Cek kesehatan server pairing."
+        },
+        "responseNote": "Terverifikasi 200: {\"status\":\"active\",\"connected\":21,\"connecting\":1}.",
+        "verifiedStatus": 200
+      }
+    ]
+  },
+  {
+    "id": "zettai",
+    "name": "Zettai JadiBot & Zettai APIs",
+    "category": "WhatsApp",
+    "baseUrl": "https://zettai.my.id",
+    "docsUrl": "https://zettai.my.id/docs/",
+    "description": "Gateway multi-tenant hosting jadibot WhatsApp plus REST API gateway 438 endpoint (AI, downloader, stalker, tools, WAHA) dengan key publik APIKEYPUBLIC (limit 5/hari; endpoint WAHA butuh key pribadi, tidak diproxy).",
+    "keyRequired": true,
+    "keyEnv": "ZETTAI_API_KEY",
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": 5,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/auth/config",
+        "method": "GET",
+        "summary": "Mengambil konfigurasi gateway: info API key publik, limit harian, dan status database.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/zettai/api/auth/config",
+          "description": "Cek konfigurasi gateway dan limit key publik."
+        },
+        "responseNote": "Terverifikasi 200 tanpa key: publicKey 'APIKEYPUBLIC', publicDailyLimit 5, header 'x-api-key', queryParam 'apikey'. Catatan: deskripsi OpenAPI menyebut limit publik 15/hari, tetapi config live dan check-key menyebut 5/hari.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/auth/check-key",
+        "method": "GET",
+        "summary": "Memeriksa validitas API key dan sisa kuota harian.",
+        "params": [
+          {
+            "name": "apikey",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "API key yang diperiksa; key publik 'APIKEYPUBLIC' (limit 5/hari)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/zettai/api/auth/check-key?apikey=APIKEYPUBLIC",
+          "description": "Cek sisa kuota key publik."
+        },
+        "responseNote": "Terverifikasi 200: {\"success\":true,\"apiKey\":\"APIKEYPUBLIC\",\"tier\":\"public\",\"usedToday\":0,\"dailyLimit\":5,\"remaining\":5}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/jadibot/listbot",
+        "method": "GET",
+        "summary": "Melihat daftar bot WhatsApp publik yang terdaftar di gateway beserta status online-nya.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/zettai/api/jadibot/listbot",
+          "description": "Daftar bot publik dan statistiknya."
+        },
+        "responseNote": "Terverifikasi 200 tanpa key: {\"success\":true,\"stats\":{\"totalBots\":2,\"onlineBots\":0,\"offlineBots\":2},\"bots\":[...]}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/jadibot/chat",
+        "method": "GET",
+        "summary": "Membaca pesan chat komunitas global Zettai JadiBot.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/zettai/api/jadibot/chat",
+          "description": "Ambil pesan chat komunitas."
+        },
+        "responseNote": "Terverifikasi 200 tanpa key: {\"success\":true,\"messages\":[...]} berisi pesan sambutan komunitas.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v1/ai/chat",
+        "method": "GET",
+        "summary": "Chat dengan asisten AI Zettai (mendukung pencarian web opsional).",
+        "params": [
+          {
+            "name": "apikey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key; key publik 'APIKEYPUBLIC' diterima (limit 5/hari)."
+          },
+          {
+            "name": "prompt",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan atau pesan untuk AI."
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Instruksi sistem opsional."
+          },
+          {
+            "name": "webSearch",
+            "in": "query",
+            "required": false,
+            "type": "boolean",
+            "description": "Aktifkan pencarian web (true/false)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/zettai/api/v1/ai/chat?prompt=Halo",
+          "description": "Tanya AI dengan key publik yang ditempel server."
+        },
+        "responseNote": "Terverifikasi 200 dengan apikey=APIKEYPUBLIC: jawaban AI Bahasa Indonesia asli. Daftar endpoint lengkap (438 path) ada di spesifikasi OpenAPI pada /docs/ (swagger-ui-init.js).",
+        "verifiedStatus": 200
+      }
+    ],
+    "keyAttach": {
+      "type": "query",
+      "name": "apikey"
+    }
+  },
+  {
+    "id": "nikka",
+    "name": "Nikka API",
+    "category": "AI",
+    "baseUrl": "https://nikka-api.vercel.app",
+    "docsUrl": "https://nikka-api.vercel.app/",
+    "description": "API multi-fitur (AI chat, downloader, pencarian, stalker, tools) dengan key publik; saat diuji 5 Des 2026 sebagian endpoint mengembalikan error upstream dan key publik ditolak endpoint yang memvalidasi key.",
+    "keyRequired": true,
+    "keyEnv": "NIKKA_API_KEY",
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/ai/llama",
+        "method": "GET",
+        "summary": "Chat dengan Llama AI.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan atau pesan untuk AI."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/ai/llama?q=Halo",
+          "description": "Tanya Llama AI."
+        },
+        "responseNote": "Terverifikasi 200, tetapi body selalu {\"error\":\"an error occured\"} saat diuji (upstream AI gagal), baik tanpa key maupun dengan apiKey=nikka.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/ai/gpt",
+        "method": "GET",
+        "summary": "Chat dengan GPT.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan atau pesan untuk AI."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (nama param camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/ai/gpt?q=Halo",
+          "description": "Tanya GPT."
+        },
+        "responseNote": "Terverifikasi 200, tetapi body selalu {\"error\":\"an error occured\"} saat diuji (upstream AI gagal), baik dengan apiKey=nikka maupun placeholder docs.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/ai/gemini",
+        "method": "GET",
+        "summary": "Chat dengan Google Gemini.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan atau pesan untuk AI."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/ai/gemini?q=Halo",
+          "description": "Tanya Gemini."
+        },
+        "responseNote": "Terverifikasi 200 dengan body 'api key not found or doesnt exist' saat memakai apiKey=nikka pada 2026-12-05 — key publik 'nikka' tampaknya sudah dicabut/diubah pemilik. Perlu key baru dari pemilik bila ingin dipakai.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/tools/textpro",
+        "method": "GET",
+        "summary": "Membuat gambar teks bergaya fancy (textpro).",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang akan dibuat gambarnya."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/tools/textpro?text=haki",
+          "description": "Buat gambar teks 'haki'."
+        },
+        "responseNote": "Terverifikasi 200 dengan body {\"error\":\"API key is incorrect or does not exist.\"} saat memakai apiKey=nikka. Param lowercase 'apikey' tidak dikenali: {\"error\":\"API key is required.\"}. Jadi nama param yang benar adalah camelCase 'apiKey'.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/dl/fb",
+        "method": "GET",
+        "summary": "Mengunduh video Facebook dari URL.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video Facebook."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/dl/fb?url=https://www.facebook.com/watch/?v=322884916560598",
+          "description": "Unduh video Facebook contoh dari docs."
+        },
+        "responseNote": "Terverifikasi 403 tanpa key: {\"error\":\"API Key is required.\"} — endpoint ini butuh key meski tautan TEST di docs tidak menyertakannya.",
+        "verifiedStatus": 403
+      },
+      {
+        "path": "/stalker/gitstalk",
+        "method": "GET",
+        "summary": "Melihat profil publik GitHub berdasarkan username.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Username GitHub."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/stalker/gitstalk?q=hakisolos",
+          "description": "Intip profil GitHub 'hakisolos'."
+        },
+        "responseNote": "Terverifikasi 403 saat diuji dengan apiKey=nikka pada 2026-12-05 (akses ditolak; konsisten dengan key publik yang ditolak endpoint lain).",
+        "verifiedStatus": 403
+      },
+      {
+        "path": "/dl/ytdl",
+        "method": "GET",
+        "summary": "Mengunduh audio/video YouTube (format mp3/mp4).",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video YouTube."
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Format unduhan, contoh: mp3."
+          },
+          {
+            "name": "apiKey",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "API key (camelCase 'apiKey'; ditempel server dari env)."
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nikka/dl/ytdl?url=https://www.youtube.com/watch?v=1f5Rx2VR9lM&format=mp3",
+          "description": "Unduh MP3 dari video YouTube contoh."
+        },
+        "responseNote": "Terverifikasi 400 saat diuji dengan apiKey=nikka pada 2026-12-05 (request ditolak; konsisten dengan key publik yang ditolak endpoint lain).",
+        "verifiedStatus": 400
+      }
+    ],
+    "keyAttach": {
+      "type": "query",
+      "name": "apiKey"
+    }
+  }
+]
