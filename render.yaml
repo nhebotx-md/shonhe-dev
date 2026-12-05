@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: shonhe-dev
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install && npm run build
+    startCommand: node dist/server/src/index.js
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: RATE_LIMIT_PER_MIN
+        value: "30"
+      - key: DISABLED_PROVIDERS
+        value: ""
+      # Key provider diisi manual di dashboard Render (jangan commit nilainya):
+      # - key: NIKKA_API_KEY
+      #   sync: false
