@@ -127,7 +127,13 @@ export default function App() {
           </section>
         )}
       </main>
-      <Footer />
+      {/* Footer baru dirender setelah data selesai dimuat: saat loading, <main>
+          hanya berisi satu baris "Memuat katalog…", sehingga footer yang sudah
+          tampil akan terdorong jauh ke bawah begitu konten penuh muncul — itulah
+          penyebab CLS 0,39/0,24 di PageSpeed. Elemen baru yang muncul tidak
+          dihitung sebagai layout shift, jadi menunda footer sampai !loading
+          menghilangkan pergeseran itu tanpa mengubah tampilan akhir. */}
+      {!loading && <Footer />}
     </>
   );
 }
