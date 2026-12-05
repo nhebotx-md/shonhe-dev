@@ -1,0 +1,898 @@
+[
+  {
+    "id": "kyio",
+    "name": "KyioAPI",
+    "category": "AI",
+    "baseUrl": "https://api.kyio.web.id",
+    "docsUrl": "https://api.kyio.web.id/docs",
+    "description": "Gateway REST API gratis dengan 422+ endpoint AI, downloader, dan tools dalam satu kontrak JSON.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 10,
+    "cacheTtlSec": 300,
+    "dailyBudget": 1000,
+    "tosStatus": "checked-blocked",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/v2/ai/hapgeta",
+        "method": "GET",
+        "summary": "Chat AI HAPGETA dengan berbagai mode (teks, coding, vision, dll).",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan atau instruksi untuk AI"
+          },
+          {
+            "name": "mode",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Mode chat: text, anything, coding, vision, dll"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/ai/hapgeta?q=Halo",
+          "description": "Tanya 'Halo' ke HAPGETA AI"
+        },
+        "responseNote": "JSON {status, result:{mode, message}}; respons ~7 detik saat uji.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/bmkg",
+        "method": "GET",
+        "summary": "Info gempa bumi terbaru dari BMKG.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/bmkg",
+          "description": "Ambil info gempa terbaru"
+        },
+        "responseNote": "JSON {status, result:{waktu, magnitude, wilayah, dirasakan}}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/downloader/ytdl-clipto",
+        "method": "GET",
+        "summary": "Unduh video YouTube (info + tautan unduhan).",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video YouTube"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/downloader/ytdl-clipto?url=https%3A%2F%2Fyoutu.be%2FdQw4w9WgXcQ",
+          "description": "Unduh video YouTube contoh"
+        },
+        "responseNote": "JSON {status, result:{title, ...}}; judul video asli terverifikasi.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/maker/brat",
+        "method": "GET",
+        "summary": "Gambar stiker gaya Brat dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks untuk stiker Brat"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/maker/brat?text=Halo",
+          "description": "Buat stiker Brat bertuliskan 'Halo'"
+        },
+        "responseNote": "Gambar PNG stiker Brat.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/islamic/jadwal-sholat",
+        "method": "GET",
+        "summary": "Jadwal sholat berdasarkan kota.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Nama kota, contoh: Jakarta"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/islamic/jadwal-sholat?q=Jakarta",
+          "description": "Jadwal sholat Jakarta"
+        },
+        "responseNote": "JSON {status, result:{lokasi, tanggal, data:{...}}}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/ai/edge-tts",
+        "method": "GET",
+        "summary": "Ubah teks menjadi suara (text-to-speech).",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang dibacakan"
+          },
+          {
+            "name": "voice",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Nama suara, contoh: id-ID-ArdiNeural"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/ai/edge-tts?q=Halo&voice=id-ID-ArdiNeural",
+          "description": "Bacakan 'Halo' dengan suara Indonesia"
+        },
+        "responseNote": "JSON {status, result: URL audio Google TTS}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/search/bing",
+        "method": "GET",
+        "summary": "Pencarian web lewat Bing.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Kata kunci pencarian"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/search/bing?q=kucing",
+          "description": "Cari 'kucing' di Bing"
+        },
+        "responseNote": "JSON {status, result:{query, total, result:[]}}; saat uji total 0.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/v2/downloader/tiktok-v7",
+        "method": "GET",
+        "summary": "Unduh video TikTok tanpa watermark.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video TikTok"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/kyio/api/v2/downloader/tiktok-v7?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fvideo%2F7250000000000000000",
+          "description": "Unduh video TikTok contoh"
+        },
+        "responseNote": "Tercantum di katalog resmi; saat uji mengembalikan 504 (upstream timeout).",
+        "verifiedStatus": 504
+      }
+    ]
+  },
+  {
+    "id": "nexadev",
+    "name": "Nexa API",
+    "category": "Lainnya",
+    "baseUrl": "https://api.nexadev.my.id",
+    "docsUrl": "https://api.nexadev.my.id/",
+    "description": "Platform REST API gratis berbahasa Indonesia untuk AI, downloader, converter, dan canvas.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/doa",
+        "method": "GET",
+        "summary": "Kumpulan doa harian Islam lengkap dengan Arab, latin, dan terjemahan.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/nexadev/api/doa",
+          "description": "Ambil semua doa harian"
+        },
+        "responseNote": "JSON {status, total: 50, meta, ...} berisi 50 doa.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/canvas/brat",
+        "method": "GET",
+        "summary": "Gambar stiker gaya Brat dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks untuk stiker Brat"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nexadev/api/canvas/brat?text=halo%20nexa",
+          "description": "Buat stiker Brat 'halo nexa'"
+        },
+        "responseNote": "Gambar PNG stiker Brat.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/canvas/bratvid",
+        "method": "GET",
+        "summary": "Video animasi gaya Brat dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks untuk video Brat"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nexadev/api/canvas/bratvid?text=halo",
+          "description": "Buat video Brat 'halo'"
+        },
+        "responseNote": "Video MP4 animasi Brat.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/random/anime",
+        "method": "GET",
+        "summary": "Gambar anime acak.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/nexadev/api/random/anime",
+          "description": "Ambil gambar anime acak"
+        },
+        "responseNote": "Gambar JPEG acak.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/aio",
+        "method": "GET",
+        "summary": "Downloader all-in-one untuk berbagai platform (TikTok, dll).",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL media yang diunduh"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nexadev/api/aio?url=https%3A%2F%2Fvt.tiktok.com%2FZS2x9a9d",
+          "description": "Unduh media dari URL contoh"
+        },
+        "responseNote": "Route ada; saat uji 404 'Media tidak ditemukan' karena URL contoh sudah mati.",
+        "verifiedStatus": 404
+      },
+      {
+        "path": "/api/cuaca",
+        "method": "GET",
+        "summary": "Info cuaca berdasarkan kota.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Nama kota, contoh: bandung"
+          },
+          {
+            "name": "index",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Indeks hari (0 = hari ini)"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nexadev/api/cuaca?q=bandung",
+          "description": "Cuaca Bandung"
+        },
+        "responseNote": "Tercantum di docs; saat uji mengembalikan 500 (kesalahan server).",
+        "verifiedStatus": 500
+      },
+      {
+        "path": "/api/canvas/iqc",
+        "method": "GET",
+        "summary": "Gambar kartu kutipan iPhone (IQC) dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks kutipan"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nexadev/api/canvas/iqc?text=hasbunallah%20wa%20nikmal%20wakil",
+          "description": "Buat kartu IQC"
+        },
+        "responseNote": "Gambar PNG; tercantum di docs, belum diuji live.",
+        "verifiedStatus": null
+      }
+    ]
+  },
+  {
+    "id": "siputzx",
+    "name": "SiputZX API",
+    "category": "Lainnya",
+    "baseUrl": "https://api.siputzx.my.id",
+    "docsUrl": "https://app.siputzx.my.id/",
+    "description": "REST API publik gratis tanpa kunci untuk AI, downloader, anime, dan tools.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/ai/deepseekr1",
+        "method": "GET",
+        "summary": "Chat AI DeepSeek R1.",
+        "params": [
+          {
+            "name": "prompt",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan untuk AI"
+          },
+          {
+            "name": "system",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Instruksi sistem (opsional)"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/ai/deepseekr1?prompt=Halo",
+          "description": "Tanya 'Halo' ke DeepSeek R1"
+        },
+        "responseNote": "JSON {status, data:{response}}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/m/brat",
+        "method": "GET",
+        "summary": "Gambar atau video stiker gaya Brat dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks untuk stiker Brat"
+          },
+          {
+            "name": "isAnimated",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "true untuk video animasi (di docs tertulis isAnimated, bukan isVideo)"
+          },
+          {
+            "name": "delay",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Jeda animasi dalam ms"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/m/brat?text=Halo",
+          "description": "Buat stiker Brat 'Halo'"
+        },
+        "responseNote": "Gambar PNG stiker Brat; param video di OpenAPI bernama isAnimated.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/info/bmkg",
+        "method": "GET",
+        "summary": "Info gempa bumi terbaru dari BMKG.",
+        "params": [],
+        "example": {
+          "url": "/api/v1/siputzx/api/info/bmkg",
+          "description": "Ambil info gempa terbaru"
+        },
+        "responseNote": "JSON {status, data:{auto:{Infogempa:{gempa:{...}}}}}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/tools/translate",
+        "method": "GET",
+        "summary": "Terjemahkan teks ke bahasa lain.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang diterjemahkan"
+          },
+          {
+            "name": "target",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Kode bahasa tujuan, contoh: en"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/tools/translate?text=Halo&target=en",
+          "description": "Terjemahkan 'Halo' ke Inggris"
+        },
+        "responseNote": "JSON {status, data:{translatedText}}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/info/cuaca",
+        "method": "GET",
+        "summary": "Info cuaca berdasarkan kota.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Nama kota, contoh: Jakarta"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/info/cuaca?q=Jakarta",
+          "description": "Cuaca Jakarta"
+        },
+        "responseNote": "Tercantum di OpenAPI; saat uji 503 'All nodes failed' (upstream mati).",
+        "verifiedStatus": 503
+      },
+      {
+        "path": "/api/d/tiktok",
+        "method": "GET",
+        "summary": "Unduh video TikTok.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video TikTok"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/d/tiktok?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fvideo%2F7250000000000000000",
+          "description": "Unduh video TikTok contoh"
+        },
+        "responseNote": "Tercantum di OpenAPI resmi; belum diuji live.",
+        "verifiedStatus": null
+      },
+      {
+        "path": "/api/s/kbbi",
+        "method": "GET",
+        "summary": "Cari arti kata di KBBI.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Kata yang dicari, contoh: kucing"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/siputzx/api/s/kbbi?q=kucing",
+          "description": "Cari arti 'kucing' di KBBI"
+        },
+        "responseNote": "Tercantum di OpenAPI resmi; belum diuji live (koneksi sempat gagal).",
+        "verifiedStatus": null
+      }
+    ]
+  },
+  {
+    "id": "ryzendesu",
+    "name": "Ryzendesu API",
+    "category": "Downloader",
+    "baseUrl": "https://api.ryzendesu.vip",
+    "docsUrl": "https://api.ryzendesu.vip/",
+    "description": "API multi-fitur untuk downloader dan tools.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "unmapped",
+    "unmappedReason": "Root membalas 401 lalu redirect ke tantangan bot Jokeri (JS challenge); tidak ada dokumentasi yang bisa dibaca dan tidak ada endpoint yang terverifikasi.",
+    "endpoints": []
+  },
+  {
+    "id": "agatz",
+    "name": "Agatz API",
+    "category": "Downloader",
+    "baseUrl": "https://api.agatz.xyz",
+    "docsUrl": "https://api.agatz.xyz/",
+    "description": "API multi-fitur untuk downloader dan tools.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "unmapped",
+    "unmappedReason": "Root dan /docs membalas 401 Forbidden (curl dan browser); satu-satunya path terdokumentasi yang ditemukan (via repo bot) adalah konten dewasa /api/xnxx dan /api/xnxxdown, yang juga 401 dan tidak dimasukkan.",
+    "endpoints": []
+  },
+  {
+    "id": "davidcyriltech",
+    "name": "David Cyril Apis",
+    "category": "Lainnya",
+    "baseUrl": "https://apis.davidcyriltech.my.id",
+    "docsUrl": "https://apis.davidcyriltech.my.id/docs",
+    "description": "Kumpulan REST API gratis untuk AI, downloader, dan tools dengan 614 endpoint.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/ai/deepseek-v3.2-thinking",
+        "method": "GET",
+        "summary": "Chat AI DeepSeek V3.2 Thinking.",
+        "params": [
+          {
+            "name": "prompt",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan untuk AI"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/ai/deepseek-v3.2-thinking?prompt=Hi",
+          "description": "Tanya 'Hi' ke DeepSeek"
+        },
+        "responseNote": "Endpoint ada (tanpa prompt: 400 'Provide ?prompt='); saat uji dengan prompt: 500 'Chat request failed with status 404' (upstream AI gagal).",
+        "verifiedStatus": 500
+      },
+      {
+        "path": "/tools/qrcode",
+        "method": "GET",
+        "summary": "Buat kode QR dari teks atau URL.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks atau URL untuk kode QR"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/tools/qrcode?text=Hello",
+          "description": "Buat QR dari 'Hello'"
+        },
+        "responseNote": "Gambar PNG kode QR.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/tools/translate",
+        "method": "GET",
+        "summary": "Terjemahkan teks ke bahasa lain.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang diterjemahkan"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Kode bahasa tujuan, contoh: id"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/tools/translate?text=Hello&to=id",
+          "description": "Terjemahkan 'Hello' ke Indonesia"
+        },
+        "responseNote": "JSON {creator, success, original_text, translated_text, language}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/search/google",
+        "method": "GET",
+        "summary": "Pencarian Google.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Kata kunci pencarian"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/search/google?q=kucing",
+          "description": "Cari 'kucing' di Google"
+        },
+        "responseNote": "JSON {creator, success, data:[{id, title, ...}]}.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/download/tiktokv2",
+        "method": "GET",
+        "summary": "Unduh video TikTok.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video TikTok"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/download/tiktokv2?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fvideo%2F7250000000000000000",
+          "description": "Unduh video TikTok contoh"
+        },
+        "responseNote": "Tercantum di halaman docs (data-path); belum diuji live.",
+        "verifiedStatus": null
+      },
+      {
+        "path": "/ssweb",
+        "method": "GET",
+        "summary": "Tangkapan layar (screenshot) sebuah website.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL website yang diambil gambarnya"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/davidcyriltech/ssweb?url=https%3A%2F%2Fexample.com",
+          "description": "Screenshot example.com"
+        },
+        "responseNote": "Tercantum di halaman docs (data-path); belum diuji live.",
+        "verifiedStatus": null
+      }
+    ]
+  },
+  {
+    "id": "nomo",
+    "name": "NOMO API",
+    "category": "Downloader",
+    "baseUrl": "https://api-nomo.zone.id",
+    "docsUrl": "https://api-nomo.zone.id/docs",
+    "description": "API untuk downloader YouTube, Spotify, dan TikTok plus AI dan tools.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "mapped",
+    "unmappedReason": null,
+    "endpoints": [
+      {
+        "path": "/api/qr",
+        "method": "GET",
+        "summary": "Buat kode QR dari teks.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks untuk kode QR"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/qr?text=Hello",
+          "description": "Buat QR dari 'Hello'"
+        },
+        "responseNote": "Gambar PNG kode QR.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/tts",
+        "method": "GET",
+        "summary": "Ubah teks menjadi suara (text-to-speech).",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang dibacakan"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Kode bahasa, contoh: id, en, si, ta"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/tts?text=Halo&lang=id",
+          "description": "Bacakan 'Halo' bahasa Indonesia"
+        },
+        "responseNote": "Audio hasil TTS.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/translate",
+        "method": "GET",
+        "summary": "Terjemahkan teks ke bahasa lain.",
+        "params": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Teks yang diterjemahkan"
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "type": "string",
+            "description": "Kode bahasa tujuan"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/translate?text=Halo&to=en",
+          "description": "Terjemahkan 'Halo' ke Inggris"
+        },
+        "responseNote": "JSON {success, result}; tanpa bahasa tujuan yang berbeda mengembalikan pesan 'PLEASE SELECT TWO DISTINCT LANGUAGES'.",
+        "verifiedStatus": 200
+      },
+      {
+        "path": "/api/gemini",
+        "method": "GET",
+        "summary": "Chat AI Gemini.",
+        "params": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "Pertanyaan untuk AI"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/gemini?q=Halo",
+          "description": "Tanya 'Halo' ke Gemini"
+        },
+        "responseNote": "Tercantum di OpenAPI; saat uji 500 'Expecting value: line 1 column 1' (upstream gagal).",
+        "verifiedStatus": 500
+      },
+      {
+        "path": "/api/ytdl",
+        "method": "GET",
+        "summary": "Unduh video/audio YouTube.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video YouTube"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/ytdl?url=https%3A%2F%2Fyoutu.be%2F3ca64kJjhEU",
+          "description": "Unduh video YouTube contoh"
+        },
+        "responseNote": "Tercantum di OpenAPI dan contoh resmi di docs; belum diuji live.",
+        "verifiedStatus": null
+      },
+      {
+        "path": "/api/spotifydl",
+        "method": "GET",
+        "summary": "Unduh lagu Spotify.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL lagu Spotify"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/spotifydl?url=https%3A%2F%2Fopen.spotify.com%2Ftrack%2F4uLU6hMCjMI75M1A2tKUQC",
+          "description": "Unduh lagu Spotify contoh"
+        },
+        "responseNote": "Tercantum di OpenAPI resmi; belum diuji live.",
+        "verifiedStatus": null
+      },
+      {
+        "path": "/api/ttdl",
+        "method": "GET",
+        "summary": "Unduh video TikTok.",
+        "params": [
+          {
+            "name": "url",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "description": "URL video TikTok"
+          }
+        ],
+        "example": {
+          "url": "/api/v1/nomo/api/ttdl?url=https%3A%2F%2Fwww.tiktok.com%2F%40tiktok%2Fvideo%2F7250000000000000000",
+          "description": "Unduh video TikTok contoh"
+        },
+        "responseNote": "Tercantum di OpenAPI resmi; belum diuji live.",
+        "verifiedStatus": null
+      }
+    ]
+  },
+  {
+    "id": "ryzumi",
+    "name": "Ryzumi API",
+    "category": "Lainnya",
+    "baseUrl": "https://api.ryzumi.net",
+    "docsUrl": "https://api.ryzumi.net/docs",
+    "description": "REST API gratis untuk AI, downloader, dan tools.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "unmapped",
+    "unmappedReason": "Docs OpenAPI resmi tersedia (/api/misc/api-route-list, 114 path) tetapi semua endpoint yang diuji mengembalikan 403 'Unauthorized IP Address - whitelist IP di akun dulu'; tidak bisa dipakai tanpa akun + whitelist IP.",
+    "endpoints": []
+  },
+  {
+    "id": "akuari",
+    "name": "Akuari API",
+    "category": "Tools",
+    "baseUrl": "https://api.akuari.my.id",
+    "docsUrl": "https://api.akuari.my.id/docs",
+    "description": "Kumpulan API gratis untuk tools bot, cek IP, dan cek website.",
+    "keyRequired": false,
+    "keyEnv": null,
+    "rateLimitPerMin": 30,
+    "cacheTtlSec": 300,
+    "dailyBudget": null,
+    "tosStatus": "unknown",
+    "status": "unmapped",
+    "unmappedReason": "Host utama mengembalikan HTML SPA untuk semua path dan /docs diblokir Cloudflare 403; endpoint yang hidup ada di subdomain terpisah (myip.api.akuari.my.id/myip dan /whois, webdowncheck.api.akuari.my.id/api, visitor.api.akuari.my.id/umum/view) sehingga tidak bisa dipetakan ke satu baseUrl.",
+    "endpoints": []
+  }
+]
